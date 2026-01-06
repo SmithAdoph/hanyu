@@ -1,0 +1,272 @@
+.direct-stroke-query {
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+}
+
+.query-input-section {
+  margin-bottom: 20px;
+}
+
+.query-input-section h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.character-input {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.query-button {
+  padding: 10px 20px;
+  font-size: 14px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.query-button:hover:not(:disabled) {
+  background-color: #0b7dda;
+}
+
+.query-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #f44336;
+  text-align: center;
+  margin-top: 10px;
+  padding: 8px;
+  background-color: #ffebee;
+  border-radius: 4px;
+}
+
+.result-section {
+  text-align: left;
+}
+
+.result-section h4 {
+  margin-top: 0;
+}
+
+.hanzi-writer-container {
+  border: 1px solid #e0e0e0;
+  /* border-radius: 8px; */
+  background-color: #fafafa;
+}
+
+/* 速度控制按钮 */
+.speed-control {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.speed-button {
+    padding: 6px 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: #f5f5f5;
+    color: #333;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    min-width: 50px;
+}
+
+.speed-button:hover:not(:disabled) {
+    background-color: #e0e0e0;
+    border-color: #999;
+}
+
+.speed-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.speed-button.active {
+    background-color: #2196F3;
+    color: white;
+    border-color: #1976D2;
+}
+
+.speed-button.active:hover {
+    background-color: #1976D2;
+}
+
+/* 旧的速度滑块样式（保留以防需要） */
+.speed-slider {
+  width: 100px;
+  margin: 0 10px;
+  vertical-align: middle;
+}
+
+.speed-value {
+  min-width: 30px;
+  display: inline-block;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* 全屏样式 */
+.stroke-order-display.fullscreen .static-stroke-container {
+  display: none;
+}
+
+.stroke-order-display.fullscreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: white;
+}
+
+.stroke-order-display.fullscreen .stroke-display-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.stroke-display-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stroke-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  /* padding: 10px; */
+  border-radius: 4px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stroke-order-display.fullscreen .stroke-controls {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: white;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.static-stroke-container {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.static-stroke-container h3 {
+  text-align: left;
+  margin: 0 0 10px 0;
+}
+
+/* 确保静态笔顺靠左排列 */
+.static-stroke-canvas div[style*="display: flex"] {
+  justify-content: flex-start !important;
+}
+
+/* 方法2：中文字体优化 */
+.chinese-font {
+    font-family: 
+        "PingFang SC",           /* macOS/iOS 首选 */
+        "Hiragino Sans GB",      /* macOS 备用 */
+        "Microsoft YaHei",       /* Windows 首选 */
+        "Source Han Sans SC",    /* 思源黑体 */
+        "Noto Sans SC",          /* Google 字体 */
+        sans-serif;
+}
+
+/* 2. 彩虹文字效果 */
+.rainbow-text {
+    background: linear-gradient(
+        90deg,
+        #ff6b9d 0%,
+        #ff9a6b 20%,
+        #ffde6b 40%,
+        #6bff8f 60%,
+        #6bcaff 80%,
+        #9d6bff 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+    font-size: 1.2em;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background-size: 200% auto;
+    animation: rainbow-shift 3s infinite linear;
+}
+
+.stereo-text {
+    color: #ff4081;
+    font-weight: 800;
+    font-size: 1.3em;
+    text-shadow: 
+        2px 2px 0 #ffc2d6,
+        4px 4px 0 rgba(255, 107, 157, 0.3);
+    letter-spacing: 1px;
+}
+
+.control-button {
+    padding: 8px 16px;
+    margin: 0 3px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: #f5f5f5;
+    color: #333;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    min-width: 60px;
+}
+
+.control-button:hover {
+    background-color: #e0e0e0;
+    border-color: #999;
+}
+
+.control-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.control-button.playing {
+    background-color: #4CAF50;
+    color: white;
+    border-color: #45a049;
+}
+
+.control-button.playing:hover {
+    background-color: #45a049;
+}
